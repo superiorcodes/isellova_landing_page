@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iSellova - Build Your Dream Store in Minutes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #325484;
+            --secondary: #FDDFAB;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1rem 0;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary);
+        }
+
+        .nav-link {
+            color: #666 !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .btn-get-started {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 0.7rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-get-started:hover {
+            background: #264264;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(50, 84, 132, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 0 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.3;
+            top: -200px;
+            left: -200px;
+            border-radius: 50%;
+        }
+
+        .badge-timer {
+            background: linear-gradient(135deg, #ff4757, #ff6348);
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .badge-started {
+            background: rgba(253, 223, 171, 0.3);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 0.5rem;
+        }
+
+        .badge-templates {
+            background: linear-gradient(135deg, var(--primary), #4a7db8);
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 2rem 0 1rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero p strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-start {
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(50, 84, 132, 0.3);
+        }
+
+        .btn-start:hover {
+            background: #264264;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(50, 84, 132, 0.4);
+        }
+
+        .btn-demo {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            margin-left: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-demo:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .hero-feature i {
+            color: #52c41a;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #fff;
+            padding: 3rem 0;
+            border-top: 1px solid #eee;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.95rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .stat-sublabel {
+            color: #52c41a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        /* Browser Mockup */
+        .browser-mockup {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .browser-header {
+            background: #f5f5f5;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .browser-dot.red { background: #ff5f56; }
+        .browser-dot.yellow { background: #ffbd2e; }
+        .browser-dot.green { background: #27c93f; }
+
+        .browser-url {
+            background: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #999;
+            margin-left: 1rem;
+            flex: 1;
+        }
+
+        .browser-content {
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .theme-btn {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-btn.active {
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            padding: 2rem;
+            aspect-ratio: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-icon {
+            background: rgba(255,255,255,0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .cart-total {
+            background: rgba(189, 78, 207, 0.9);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* Testimonial */
+        .testimonial {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-info h6 {
+            margin: 0;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .testimonial-info small {
+            color: #666;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .revenue-badge {
+            background: rgba(253, 223, 171, 0.3);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .trust-badge i {
+            color: #52c41a;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 2rem 0;
+            background: linear-gradient(180deg, #fff 0%, #f8f9fa 100%);
+            text-align: center;
+        }
+
+        .features-badge {
+            background: rgba(253, 223, 171, 0.3);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .features-section h2 .highlight {
+            color: var(--primary);
+        }
+
+        .features-section .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+            border: 1px solid #eee;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(50, 84, 132, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), #ffe8c0);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .feature-card h4 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand i {
+            color: var(--secondary);
+        }
+
+        .footer-desc {
+            color: #999;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .footer-link {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            padding: 0.3rem 0;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+
+            .btn-demo {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .hero-features {
+                gap: 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                padding: 2rem 0;
+            }
+
+            .stat-item {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-store"></i>
+                <span>iSellova</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-get-started" href="#start">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="mb-3">
+                        <span class="badge-timer">
+                            <i class="far fa-clock"></i>
+                            Limited Time: <span id="countdown">23:46:40</span>
+                        </span>
+                        <span class="badge-started">
+                            <i class="fas fa-fire"></i>
+                            <strong>611</strong> people started their store in the last hour
+                        </span>
+                    </div>
+                    <div class="mb-4">
+                        <span class="badge-templates">
+                            <i class="fas fa-gift"></i>
+                            FREE Premium Templates - Only today!
+                        </span>
+                    </div>
+                    
+                    <h1>
+                        Build Your<br>
+                        <span class="highlight">Dream</span><br>
+                        in Minutes
+                    </h1>
+                    
+                    <p>
+                        Join <strong>2,847 entrepreneurs</strong> who built successful stores today. 
+                        Join <strong>9,847 entrepreneurs</strong> who built successful stores today. 
+                        No coding required. Start selling in the next 5 minutes.
+                    </p>
+                    
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-start">
+                            <i class="fas fa-rocket"></i> Start Building Now - FREE
+                        </button>
+                        <button class="btn btn-demo">
+                            <i class="fas fa-play-circle"></i> Watch 2-Min Demo
+                        </button>
+                    </div>
+                    
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Setup in 5 minutes</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cancel anytime</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <span class="browser-dot red"></span>
+                            <span class="browser-dot yellow"></span>
+                            <span class="browser-dot green"></span>
+                            <div class="browser-url">yourstore.com</div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="theme-selector">
+                                <button class="theme-btn active"><i class="fas fa-star"></i> Modern</button>
+                                <button class="theme-btn"><i class="fas fa-moon"></i> Minimal</button>
+                                <button class="theme-btn"><i class="fas fa-bolt"></i> Vibrant</button>
+                                <button class="theme-btn"><i class="fas fa-leaf"></i> Nature</button>
+                            </div>
+                            <div class="product-grid">
+                                <div class="product-card">
+                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
+                                </div>
+                                <div class="product-card">
+                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
+                                </div>
+                            </div>
+                            <div class="cart-total">
+                                <span>Cart Total</span>
+                                <span>$299.99</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">MC</div>
+                            <div class="testimonial-info">
+                                <h6>Mike Chen</h6>
+                                <small><i class="fas fa-briefcase"></i> Tech Gadgets</small>
+                            </div>
+                            <span class="revenue-badge">+$78K monthly</span>
+                        </div>
+                        <div class="stars mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-2"><em>"Super easy to set up. Got my first sale within 24 hours!"</em></p>
+                        <small class="text-muted">
+                            <i class="fas fa-check-circle text-success"></i> Verified customer • Just posted
+                        </small>
+                    </div>
+                    
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SSL Secured</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-star"></i>
+                            <span>4.9/5 Rating</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-server"></i>
+                            <span>99.9% Uptime</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <span class="stat-number"><i class="fas fa-arrow-trend-up"></i> 2,850+</span>
+                        <span class="stat-label">Stores Created</span>
+                        <div class="stat-sublabel">
+                            <i class="fas fa-store"></i> 98 Building stores
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <span class="stat-number"><i class="fas fa-users"></i> 1,294</span>
+                        <span class="stat-label">Online Now</span>
+                        <div class="stat-sublabel">
+                            <i class="fas fa-arrow-up"></i> +23% this month
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-item">
+                        <span class="stat-number"><i class="fas fa-dollar-sign"></i> $50M+</span>
+                        <span class="stat-label">Revenue Generated</span>
+                        <div class="stat-sublabel">
+                            <i class="fas fa-chart-line"></i> Growing fast
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <span class="features-badge"><i class="fas fa-sparkles"></i> Our Features</span>
+            <h2>Everything you need to <span class="highlight">succeed online</span></h2>
+            <p class="subtitle">
+                From beautiful themes to powerful analytics, we've got all the tools to help 
+                you build and grow your online business.
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>Custom Domain</h4>
+                        <p>Professional custom domains with SSL certificates included. Build trust with your customers from day one.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Amazing Themes</h4>
+                        <p>Beautiful, responsive templates designed by professionals. Customize every aspect to match your brand.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Lightning Fast</h4>
+                        <p>Optimized for speed and performance. Your store loads instantly on any device, anywhere in the world.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h4>Product Management</h4>
+                        <p>Easily manage inventory, variants, and categories. Bulk import products and track stock levels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h4>Payment Integration</h4>
+                        <p>Accept payments with Stripe, PayPal, and 50+ payment gateways. Secure checkout process built-in.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Analytics Dashboard</h4>
+                        <p>Track sales, monitor traffic, and analyze customer behavior with comprehensive analytics tools.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <i class="fas fa-store"></i>
+                        <span>iSellova</span>
+                    </div>
+                    <p class="footer-desc">
+                        Build your dream online store in minutes. No coding required.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Product</h5>
+                    <a href="#" class="footer-link">Features</a>
+                    <a href="#" class="footer-link">Pricing</a>
+                    <a href="#" class="footer-link">Templates</a>
+                    <a href="#" class="footer-link">Integrations</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Company</h5>
+                    <a href="#" class="footer-link">About</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Careers</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Legal</h5>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Security</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Support</h5>
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">Community</a>
+                    <a href="#" class="footer-link">Status</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p class="mb-0" style="color: #999;">&copy; 2025 iSellova. All rights reserved.</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const timer = document.getElementById('countdown');
+            let [hours, minutes, seconds] = timer.textContent.split(':').map(Number);
+            
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    if (hours < 0) {
+                        hours = 23;
+                    }
+                }
+            }
+            
+            timer.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll animation to feature cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease-out';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Increment "people started" counter
+        let peopleCount = 611;
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                peopleCount++;
+                const badge = document.querySelector('.badge-started strong');
+                if (badge) {
+                    badge.textContent = peopleCount;
+                }
+            }
+        }, 15000);
+        
+        // Theme selector functionality
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const productCards = document.querySelectorAll('.product-card');
+                const themes = [
+                    ['#667eea', '#764ba2'],
+                    ['#2c3e50', '#3498db'],
+                    ['#ff6b6b', '#feca57'],
+                    ['#38ef7d', '#11998e']
+                ];
+                
+                const themeIndex = Array.from(document.querySelectorAll('.theme-btn')).indexOf(this);
+                const [color1, color2] = themes[themeIndex] || themes[0];
+                
+                productCards.forEach(card => {
+                    card.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+                });
+            });
+        });
+        
+        // Add hover effect to stats
+        document.querySelectorAll('.stat-item').forEach(stat => {
+            stat.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            stat.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
