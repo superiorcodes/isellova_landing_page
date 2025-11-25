@@ -6,12 +6,14 @@
     <title>iSellova - Build Your Dream Store in Minutes</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <style>
         :root {
             --primary: #325484;
             --secondary: #FDDFAB;
             --dark: #1a1a2e;
             --light: #f8f9fa;
+            --danger: #ff4757;
         }
 
         * {
@@ -75,7 +77,7 @@
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
-            padding: 0 0 4rem;
+            padding: 0 0 4rem 0;
             position: relative;
             overflow: hidden;
         }
@@ -431,7 +433,7 @@
         /* Features Section */
         .features-section {
             padding: 2rem 0;
-            background: linear-gradient(180deg, #fff 0%, #f8f9fa 100%);
+            background: linear-gradient(180deg, var(--light) 0%, #f8f9fa 100%);
             text-align: center;
         }
 
@@ -506,9 +508,188 @@
             margin: 0;
         }
 
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #ff6348, #ff6348);
+            padding: 6rem 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '💰';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            right: -3rem;
+            top: -3rem;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            line-height: 1.3;
+        }
+
+        .final-cta h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .btn-final-cta {
+            background: #fff;
+            color: var(--danger);
+            padding: 1.5rem 4rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-final-cta:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .pain-card {
+            background: #fff;
+            border: 2px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #ff6348;
+            transform: scaleY(0);
+            transition: transform 0.4s;
+        }
+        
+        .pain-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .pain-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .pain-icon {
+            font-size: 3rem;
+            color: ##ff6348;
+            margin-bottom: 20px;
+        }
+        
+        .pain-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Pain Points Section */
+        .pain-section {
+            background: #fff;
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .section-title .accent {
+            color: var(--secondary);
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+
+
+        /* Transformation Section */
+        .transformation-section {
+            background: var(--primary);
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .transformation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom right, #ff6348 50%, transparent 50%);
+        }
+        /*#ff6348*/
+        .transformation-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(216, 161, 63, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.4s;
+        }
+        
+        .transformation-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--secondary);
+            transform: translateY(-10px);
+        }
+        
+        .transformation-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .transformation-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 15px;
+        }
+        
+        .transformation-card p {
+            color: var(--dark);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
         /* Footer */
         .footer {
-            background: var(--dark);
+            background: #264264;
             color: #fff;
             padding: 4rem 0 2rem;
         }
@@ -643,7 +824,7 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-6">
+                <div class="col-lg-6 ml-0">
                     <div class="mb-3">
                         <span class="badge-timer">
                             <i class="far fa-clock"></i>
@@ -663,7 +844,7 @@
                     
                     <h1>
                         Build Your<br>
-                        <span class="highlight">Dream</span><br>
+                        <span class="highlight">Dream </span><span class="typed" data-typed-items="Store, eCommerce, Empire, Success Story, Fortune"></span><br>
                         in Minutes
                     </h1>
                     
@@ -810,6 +991,99 @@
         </div>
     </section>
 
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h2>Your Business Is Losing Money Every Day Without a Proper System.</h2>
+                    <h3>Fix it today.</h3>
+                    
+                    <!---<button class="btn-final-cta">
+                        <i class="fas fa-rocket"></i> Start Building Your Store — Only TSh 50,000
+                    </button>
+                    
+                    <p style="margin-top: 2rem; font-size: 1.1rem; opacity: 0.9;">
+                        Join 2,850+ entrepreneurs who stopped waiting and started winning
+                    </p> --->
+                    <div class="row text-dark">
+                        <div class="col-md-6 fade-in">
+                            <div class="pain-card">
+                                <div class="pain-icon">
+                                    <i class="bi bi-0-square-fill"></i>
+                                </div>
+                                <h4>You post daily but get zero conversions</h4>
+                                <p>Your staff drowns in paperwork instead of teaching. Manual attendance, fee tracking, report cards—all eating time that should go to students.</p>
+                                <strong style="color:#ff6348;">Cost: Tsh 800,000+/month in wasted salaries</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6 fade-in">
+                            <div class="pain-card">
+                                <div class="pain-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <h4>Your current website is just decoration not a sales machine.</h4>
+                                <p>Manual fee collection means missed payments, forgotten follow-ups, and parents who "forget" to pay. Your school loses thousands monthly.</p>
+                               <strong style="color:##ff6348;">Cost: 15-30% revenue leakage</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-6 fade-in">
+                            <div class="pain-card">
+                                <div class="pain-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <h4>Multiple subscriptions draining money</h4>
+                                    <p>Wrong grades entered. Lost student records. Miscalculated fees. Every mistake damages your reputation and wastes more time fixing it.</p>
+                                    <strong style="color:##ff6348;">Cost: Trust + 20 hours/week in corrections</strong>
+                                </div>
+                            </div>
+                        <div class="col-md-6 fade-in">
+                            <div class="pain-card">
+                                <div class="pain-icon"><i class="fas fa-user-slash"></i></div>
+                                <h4>Customers ask prices and disappear</h4>
+                                <p>They can't track their child's progress. They miss announcements. They feel disconnected. So they switch to modern schools.</p>
+                                <strong style="color:##ff6348;">Cost: Student attrition = millions lost</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="transformation-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 style="color:var(--dark);">What If Everything <span class="accent">Just... Worked?</span></h2>
+                <p class="section-subtitle" style="color:var(--secondary);">Imagine your school running like a well-oiled machine. No stress. No chaos. Just results.</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 fade-in">
+                    <div class="transformation-card">
+                        <div class="transformation-icon"><i class="fas fa-heart"></i></div>
+                        <h4>Inventory updates itself</h4>
+                        <p>no more overselling or confusion.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="transformation-card">
+                        <div class="transformation-icon">
+                            <i class="fas fa-robot"></i></div>
+                        <h4>Customers trust you instantly</h4>
+                        <p>professional store, secure payments, clean design.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="transformation-card">
+                        <div class="transformation-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Your business never sleeps</h4>
+                        <p>your store keeps working for you 24/7, even when you're offline. Customers can browse, order, and interact with your brand at any time, without you being physically present.</p>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
     <!-- Features Section -->
     <section class="features-section" id="features">
         <div class="container">
@@ -935,8 +1209,26 @@
         </div>
     </footer>
 
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
     <script>
+
+        /**
+   * Init typed.js
+   */
+  const selectTyped = document.querySelector('.typed');
+  if (selectTyped) {
+    let typed_strings = selectTyped.getAttribute('data-typed-items');
+    typed_strings = typed_strings.split(',');
+    new Typed('.typed', {
+      strings: typed_strings,
+      loop: true,
+      typeSpeed: 100,
+      backSpeed: 50,
+      backDelay: 2000
+    });
+  }
+
         // Countdown Timer
         function updateCountdown() {
             const timer = document.getElementById('countdown');
