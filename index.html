@@ -762,6 +762,72 @@
             left: 100%;
         }
 
+        /* Partners Section */
+        .partners-section {
+            background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%);
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .partners-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .partners-track {
+            display: flex;
+            gap: 4rem;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .partner-logo {
+            flex-shrink: 0;
+            width: 200px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(50, 84, 132, 0.15);
+        }
+
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .partner-logo:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .partners-slider:hover .partners-track {
+            animation-play-state: paused;
+        }
+
         /* Footer */
         .footer {
             background: #264264;
@@ -871,11 +937,10 @@
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light relative">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <i class="fas fa-store"></i>
-                <span>iSellova</span>
+                <img src="assets/img/isellova-logo-white-bg.png" alt="iSellova Logo" width="80" height="80">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -883,10 +948,10 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sample">Sample</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#template">Template</a></li>
                     <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
                     <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                     <li class="nav-item ms-3">
                         <a class="btn btn-get-started" href="#start">Get Started</a>
                     </li>
@@ -910,7 +975,7 @@
                             <strong>611</strong> people started their store in the last hour
                         </span>
                     </div>
-                    <div class="mb-4">
+                    <div class="">
                         <span class="badge-templates">
                             <i class="fas fa-gift"></i>
                             FREE Premium Templates - Only today!
@@ -919,17 +984,25 @@
                     
                     <h1>
                         Build Your<br>
-                        <span class="highlight">Dream </span><span class="typed" data-typed-items="Store, eCommerce, Empire, Success Story, Fortune"></span><br>
+                        <span class="highlight">Dream </span><span class="typed" data-typed-items="Online Store, eCommerce, Success Story"></span><br>
                         in Minutes
                     </h1>
                     
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
                     <p>
                         Join <strong>2,847 entrepreneurs</strong> who built successful stores today. 
                         Join <strong>9,847 entrepreneurs</strong> who built successful stores today. 
                         No coding required. Start selling in the next 5 minutes.
                     </p>
-                    
-                    <div class="d-flex flex-wrap gap-2">
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <div class="d-flex flex-wrap gap-2 mt-6 mb-2">
                         <button class="btn btn-start">
                             <i class="fas fa-rocket"></i> Start Building Now - FREE
                         </button>
@@ -964,28 +1037,20 @@
                         </div>
                         <div class="browser-content">
                             <div class="theme-selector">
-                                <button class="theme-btn active"><i class="fas fa-star"></i> Modern</button>
-                                <button class="theme-btn"><i class="fas fa-moon"></i> Minimal</button>
-                                <button class="theme-btn"><i class="fas fa-bolt"></i> Vibrant</button>
-                                <button class="theme-btn"><i class="fas fa-leaf"></i> Nature</button>
+                                <button class="theme-btn active" data-filter=".filter-fashion" data-template="fashion"><!---<i class="fas fa-star"></i>---> Fashion</button>
+                                <button class="theme-btn" data-filter=".filter-medical" data-template="medical"><!--<i class="fas fa-heartbeat"></i>---> Medical</button>
+                                <button class="theme-btn" data-filter=".filter-furniture" data-template="furniture"><!---<i class="fas fa-couch"></i>---> Furniture</button>
+                                <button class="theme-btn" data-filter=".filter-electronics" data-template="electronics"><!---<i class="fas fa-laptop"></i>---> Electronics</button>
                             </div>
-                            <div class="product-grid">
-                                <div class="product-card">
-                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
-                                </div>
-                                <div class="product-card">
-                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
-                                </div>
-                                <div class="product-card">
-                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
-                                </div>
-                                <div class="product-card">
-                                    <div class="product-icon"><i class="fas fa-shopping-bag"></i></div>
-                                </div>
+                            <div class="template-preview">
+                                <img id="template-image" src="assets/img/storeTemplates/electro.jpg" alt="Electronics Template" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
+                                <img id="template-image" src="assets/img/storeTemplates/medicom.jpg" alt="medicine Template" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
+                                <img id="template-image" src="assets/img/storeTemplates/furnito.jpg" alt="Furniture Template" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
+                                <img id="template-image" src="assets/img/storeTemplates/hexfashion.jpg" alt="Fashion Template" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
                             </div>
                             <div class="cart-total">
                                 <span>Cart Total</span>
-                                <span>$299.99</span>
+                                <span>TZS 299000.99</span>
                             </div>
                         </div>
                     </div>
@@ -997,7 +1062,7 @@
                                 <h6>Mike Chen</h6>
                                 <small><i class="fas fa-briefcase"></i> Tech Gadgets</small>
                             </div>
-                            <span class="revenue-badge">+$78K monthly</span>
+                            <span class="revenue-badge">+TZS78K monthly</span>
                         </div>
                         <div class="stars mb-2">
                             <i class="fas fa-star"></i>
@@ -1055,11 +1120,48 @@
                 </div>
                 <div class="col-md-4">
                     <div class="stat-item">
-                        <span class="stat-number"><i class="fas fa-dollar-sign"></i> $50M+</span>
+                        <span class="stat-number"><i class="fas fa-dollar-sign"></i> TZS50M+</span>
                         <span class="stat-label">Revenue Generated</span>
                         <div class="stat-sublabel">
                             <i class="fas fa-chart-line"></i> Growing fast
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="features-badge"><i class="fas fa-handshake"></i> Trusted Partners</span>
+                <h2>Our <span class="highlight">Partners</span></h2>
+                <p class="subtitle" style="color: #666;">
+                    We partner with industry leaders to bring you the best payment solutions
+                </p>
+            </div>
+            
+            <div class="partners-slider">
+                <div class="partners-track">
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/m-pesa-logo.png" alt="M-Pesa">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/mixx-by-yas-logo.png" alt="Mixx by Yas">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/airtel-money.png" alt="Airtel Money">
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/m-pesa-logo.png" alt="M-Pesa">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/mixx-by-yas-logo.png" alt="Mixx by Yas">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="assets/img/partners/airtel-money.png" alt="Airtel Money">
                     </div>
                 </div>
             </div>
@@ -1099,7 +1201,7 @@
                                 </div>
                                 <h4>Your current website is just decoration not a sales machine.</h4>
                                 <p>Manual fee collection means missed payments, forgotten follow-ups, and parents who "forget" to pay. Your business loses thousands monthly.</p>
-                               <strong style="color:##ff6348;">Cost: 15-30% revenue leakage</strong>
+                               <strong style="color:#ff6348;">Cost: 15-30% revenue leakage</strong>
                             </div>
                         </div>
                         <div class="col-md-6 fade-in">
@@ -1107,7 +1209,7 @@
                                 <div class="pain-icon"><i class="fas fa-exclamation-triangle"></i></div>
                                     <h4>Multiple subscriptions draining money</h4>
                                     <p>Wrong grades entered. Lost student records. Miscalculated fees. Every mistake damages your reputation and wastes more time fixing it.</p>
-                                    <strong style="color:##ff6348;">Cost: Trust + 20 hours/week in corrections</strong>
+                                    <strong style="color:#ff6348;">Cost: Trust + 20 hours/week in corrections</strong>
                                 </div>
                             </div>
                         <div class="col-md-6 fade-in">
@@ -1115,7 +1217,7 @@
                                 <div class="pain-icon"><i class="fas fa-user-slash"></i></div>
                                 <h4>Customers ask prices and disappear</h4>
                                 <p>They can't track their child's progress. They miss announcements. They feel disconnected. So they switch to modern businesss.</p>
-                                <strong style="color:##ff6348;">Cost: Student attrition = millions lost</strong>
+                                <strong style="color:#ff6348;">Cost: Student attrition = millions lost</strong>
                             </div>
                         </div>
                     </div>
@@ -1267,8 +1369,7 @@
             <div class="row">
                 <div class="col-lg-4 mb-4">
                     <div class="footer-brand">
-                        <i class="fas fa-store"></i>
-                        <span>iSellova</span>
+                        <img src="assets/img/isellova-logo-white-bg.png" alt="iSellova Logo" width="100" height="100">
                     </div>
                     <p class="footer-desc">
                         Build your dream online store in minutes. No coding required.
@@ -1458,6 +1559,18 @@
                 }, 200);
             }
         });
+
+        let templates = document.querySelectorAll('.template-preview img');
+        templates.forEach((template, index) => {
+            template.style.display = index === 0 ? 'block' : 'none';
+        });
+        document.querySelectorAll('.theme-btn').forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                templates.forEach((template, tIndex) => {
+                    template.style.display = tIndex === index ? 'block' : 'none';
+                });
+            });
+        });
     </script>
 </body>
-</html
+</html>
