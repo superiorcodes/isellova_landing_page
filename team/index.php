@@ -276,7 +276,7 @@
             animation-delay: 4s;
         }
 
-        .footer-link {
+        .profile-link {
             color: #999;
             text-decoration: none;
             display: block;
@@ -284,7 +284,7 @@
             transition: color 0.3s;
         }
 
-        .footer-link:hover {
+        .profile-link:hover {
             color: var(--secondary);
         }
 
@@ -388,7 +388,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Sebastian S Patrick</a></h3>
+                            <h3><a class="profile-link" href="profiles\sebastian">Sebastian S Patrick</a></h3>
                             <p class="member-role">Chief Executive Officer</p>
                         </div>
                     </div>
@@ -409,7 +409,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Mwinyi Ramadhani</a></h3>
+                            <h3><a class="profile-link" href="#profile">Mwinyi Ramadhani</a></h3>
                             <p class="member-role">Cyber Security Expert</p>
                         </div>
                     </div>
@@ -430,7 +430,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Farles J Matondo</a></h3>
+                            <h3><a class="profile-link" href="#profile">Farles J Matondo</a></h3>
                             <p class="member-role">Product Manager</p>
                         </div>
                     </div>
@@ -451,7 +451,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Yesse Salala</a></h3>
+                            <h3><a class="profile-link" href="#profile">Yesse Salala</a></h3>
                             <p class="member-role">Chief Technology Officer</p>
                         </div>
                     </div>
@@ -472,7 +472,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Cley Balama</a></h3>
+                            <h3><a class="profile-link" href="#profile">Cley Balama</a></h3>
                             <p class="member-role">Head of Communications</p>
                         </div>
                     </div>
@@ -493,7 +493,7 @@
                             </div>
                         </div>
                         <div class="member-info">
-                            <h3><a class="footer-link" href="#profile">Masunga Maganga</a></h3>
+                            <h3><a class="profile-link" href="#profile">Masunga Maganga</a></h3>
                             <p class="member-role">Head of Visuals</p>
                         </div>
                     </div>
@@ -511,8 +511,8 @@
         function shareProfile(name) {
             if (navigator.share) {
                 navigator.share({
-                    title: `${name} - iSchoolify Team`,
-                    text: `Check out ${name}'s profile on the iSchoolify team!`,
+                    title: `${name} - iSellova Team`,
+                    text: `Check out ${name}'s profile on the iSellova team!`,
                     url: window.location.href
                 }).catch(err => console.log('Error sharing:', err));
             } else {
